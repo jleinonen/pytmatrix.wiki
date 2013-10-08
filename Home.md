@@ -375,7 +375,7 @@ scattering geometry before calling this function.
 #Citing the code
 No paper publication to cite is currently available. If you'd like to cite this code in a publication, the following reference is suggested:
 
-Leinonen, J., _Python code for T-matrix scattering calculations_. Available at http://code.google.com/p/pytmatrix/.
+Leinonen, J., _Python code for T-matrix scattering calculations_. Available at https://github.com/jleinonen/pytmatrix/.
 
 Relevant references should be also made to the Fortran T-matrix code that forms the core of this package. The following should be cited, as appropriate:
 
