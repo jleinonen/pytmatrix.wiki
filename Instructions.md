@@ -18,10 +18,15 @@ $ pip install pytmatrix
 (using `sudo` if installing globally).
 
 If you can't use `pip`, install manually: 
-  1. [http://code.google.com/p/pytmatrix/downloads/list Download] the latest release package and unzip OR [http://code.google.com/p/pytmatrix/source/checkout clone] the latest version from the repository.
+  1. [Download](https://github.com/jleinonen/pytmatrix/releases) the latest release package and unzip
   1. Go to the root directory of the package and run (with sudo if you need the permissions): 
 ```
 $ python setup.py install 
+```
+
+You can also pull the latest development version (which may or may not be stable) from the repository:
+```
+git clone https://github.com/jleinonen/pytmatrix.git
 ```
 
 #Testing
@@ -100,7 +105,7 @@ The properties of the scatterer, the radiation and the computations can be set u
 | `thet` | The zenith angle of the scattered beam. | `90.0` |
 | `phi0` | The azimuth angle of the incident beam. | `0.0` |
 | `phi` | The azimuth angle of the scattered beam. | `180.0` |
-| `Kw_sqr` | The reference value of the water dielectric factor _|K|_² (used for calculating radar reflectivity). | `0.93` |
+| `Kw_sqr` | The reference value of the water dielectric factor _&#124;K&#124;²_ (used for calculating radar reflectivity). | `0.93` |
 | `orient` | The method of performing orientation averaging. | `orientation.orient_single` |
 | `or_pdf` | Probability distribution function for the particle orientation. | `orientation.gaussian_pdf()` |
 | `n_alpha` | Number of integration points for averaging over the _alpha_ angle when fixed-point orientation averaging is used. | `5` |
@@ -204,8 +209,7 @@ This module contains functions that are mostly interesting for use with  radars 
 | `radar_xsect(scatterer, h_pol=True)` | `scatterer`: a `Scatterer` object<br>`h_pol`: `True` for horizontal polarization, `False` for vertical polarization | Radar cross section | Any (use non-backscattering geometries for bistatic cross section) |
 | `refl(scatterer, h_pol=True)` | `scatterer`: As above<br>`h_pol`: As above | Radar reflectivity | Backscattering |
 | `ldr(scatterer, h_pol=True)` | `scatterer`: As above<br>`h_pol`: If `True`, return LDR_h. If `False`, return LDR_v. | Linear depolarization ratio | Backscattering |
-| `Zdr(scatterer)` | `scatterer`: As above<br> | Differential reflectivity | 
-Backscattering |
+| `Zdr(scatterer)` | `scatterer`: As above<br> | Differential reflectivity | Backscattering |
 | `delta_hv(scatterer)` | `scatterer`: As above<br> | Scattering differential phase | Backscattering |
 | `rho_hv(scatterer)` | `scatterer`: As above<br> | Co-polar correlation | Backscattering |
 | `Kdp(scatterer)` | `scatterer`: As above<br> | Specific differential phase (deg/km) | Forward scattering |
