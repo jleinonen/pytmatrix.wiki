@@ -126,7 +126,7 @@ The `Scatterer` class encapsulates the computation of the amplitude (*S*) and ph
 | `get_SZ()` | None | Returns the amplitude and phase matrices for the currently defined scatterer, packed in a tuple. |
 | `get_S()` | None | As get_SZ, but only returns the amplitude matrix. |
 | `get_Z()` | None | As get_SZ, but only returns the phase matrix. |
-| `set_geometry(geom)` | `geom`: A tuple of (`thet0`, `thet`, `phi0`, `phi`, `alpha`, `beta`). | A convenience function for setting all angles of the scattering geometry at the same time (see attributes). |
+| `set_geometry(geom)` | `geom`: A tuple of `(thet0, thet, phi0, phi, alpha, beta)`. | A convenience function for setting all angles of the scattering geometry at the same time (see attributes). |
 
 One of the advantages of the _T_-matrix method is that once the _T_ matrix is computed, it is relatively inexpensive to compute the amplitude and phase matrices for any scattering geometry. The `Scatterer` class implements a lazy evaluation scheme that exploits this property. Calling any of `get_SZ`, `get_S` or `get_Z` will reuse the results of previous calculations if they are still applicable. Changing any of the following parameters will trigger a recalculation of the _T_ matrix : `radius`, `rat`, `wavelength`, `m`, `axis_ratio`, `np`, `ddelt`, `ndgs`. The recalculation is not done immediately, but instead on the next call to one of the above-mentioned methods. Changing any of the other attributes will only recalculate the amplitude and phase matrices. If no parameters are changed between calls to those methods, the amplitude and phase matrices will also be reused.
 
