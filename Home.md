@@ -344,7 +344,7 @@ def drop_ar(D_eq):
 ```
 
 #Code documentation
-The public interface of the code is documented with Python docstrings. If you have [http://ipython.org/ IPython], you can type a question mark after an object to get the docstring. For example:
+The public interface of the code is documented with Python docstrings. If you have [IPython](http://ipython.org/), you can type a question mark after an object to get the docstring. For example:
 ```python
 In [1]: from pytmatrix import radar
 
