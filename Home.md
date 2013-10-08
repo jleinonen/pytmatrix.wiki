@@ -411,7 +411,7 @@ The definitions and notation used can also be found in:
   * Added calculation of generic scattering parameters (scattering cross section, extinction cross section, single-scattering albedo, asymmetry parameter).
   * Changed how PSD integration works (see documentation above).
   * Replaced quadrature-point code with a pure Python version.
-  * Renamed a number of things to be more descriptive
+  * Renamed a number of things to be more descriptive. Old names now raise deprecation warnings.
 
 0.1: First release
 
