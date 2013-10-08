@@ -1,41 +1,38 @@
-#summary Instructions
-
 #Introduction
 
 This is a Python package for computing the electromagnetic scattering properties of nonspherical particles using the _T_-matrix method.
 
 The package can be used particles of any size as long as the wavelength is not too long compared to the particle size. However, there is some functionality that is intended specifically for the calculation of scattering properties of hydrometeors at microwave frequencies, such as those used in weather radars.
 
-<wiki:toc max_depth="2" />
-
 #Installation
-Make sure you have [http://numpy.org/ NumPy] and [http://scipy.org/ SciPy] (and of course, a Python environment) installed. You also need a Fortran 77 compiler (e.g. gfortran) to install the package. For example, if you are on a system with `apt`, this should get you what you need:
-{{{
-$ sudo apt-get install gfortran python-numpy python-scipy
-}}}
+Make sure you have [NumPy](http://numpy.org/), [SciPy](http://scipy.org/) and a Python environment (version >=2.6) installed. You also need a Fortran 77 compiler (e.g. `gfortran`) to install the package. For example, if you are on a system with `apt`, this should get you what you need:
 
-The code is easiest to install from PyPI. If you have  [http://pypi.python.org/pypi/pip pip] installed, install simply with 
-{{{
+```
+$ sudo apt-get install gfortran python-numpy python-scipy
+```
+
+The code is easiest to install from PyPI. If you have [pip](http://pypi.python.org/pypi/pip) installed, install simply with 
+```
 $ pip install pytmatrix
-}}}
-(using sudo if installing globally).
+```
+(using `sudo` if installing globally).
 
 If you can't use `pip`, install manually: 
-  # [http://code.google.com/p/pytmatrix/downloads/list Download] the latest package and unzip OR [http://code.google.com/p/pytmatrix/source/checkout clone] the latest version from the repository.
-  # Go to the root directory of the package and run (with sudo if you need the permissions): 
-{{{
+  1. [http://code.google.com/p/pytmatrix/downloads/list Download] the latest release package and unzip OR [http://code.google.com/p/pytmatrix/source/checkout clone] the latest version from the repository.
+  1. Go to the root directory of the package and run (with sudo if you need the permissions): 
+```
 $ python setup.py install 
-}}}
+```
 
 #Testing
 
 This is to verify that you have a working package after installation. Open a Python shell. Run the following:
-{{{
+```python
 from pytmatrix.test import test_tmatrix
 test_tmatrix.run_tests()
-}}}
+```
 An output like this should be printed:
-{{{
+```
 test_adaptive_orient (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test an adaptive orientation averaging case ... ok
 test_asymmetry (pytmatrix.test.test_tmatrix.TMatrixTests)
@@ -57,7 +54,8 @@ Test a single-orientation case ... ok
 Ran 8 tests in 12.072s
 
 OK
-}}}
+```
+
 The running time may vary; the most important thing is that "ok" is printed after each test. If some of the tests fail, please notify the author. 
 
 Please note that these tests only verify the basic functionality of the package, they do not (as of the latest version) test for convergence in edge cases.
@@ -66,7 +64,8 @@ Please note that these tests only verify the basic functionality of the package,
 
 ##Minimal example
 This calculates the amplitude scattering matrix *S* for a sphere with a volume-equivalent radius of 1.0 and horizontal-to-vertical axis ratio of 0.6 and refractive index 1.5+0.5i, at a wavelength of 10.0:
-{{{
+
+```python
 >>> from pytmatrix import tmatrix
 >>> scatterer = tmatrix.Scatterer(radius=1.0, wavelength=10.0, m=complex(1.5, 0.5), axis_ratio=1.0/0.6)
 >>> scatterer.get_S()
@@ -74,7 +73,8 @@ array([[  9.66435719e-02 +6.79614074e-02j,
           6.16862803e-25 +7.07135826e-25j],
        [ -6.16862447e-25 -7.07128493e-25j,
          -1.01600111e-01 -1.06748868e-01j]])
-}}}
+```
+
 
 ##Using the `Scatterer` class
 
@@ -215,17 +215,17 @@ There are also definitions of the microwave complex refractive index of water fo
 || `m_w_10C` || As above, but for 10 °C temperature. ||
 || `m_w_20C` || As above, but for 20 °C temperature. ||
 
-= Examples = 
+#Examples
 
 The following examples are adopted from the `test.test_tmatrix` module. They assume that the following imports have been made:
-
-    from pytmatrix.tmatrix import Scatterer
-    from pytmatrix.psd import PSDIntegrator, GammaPSD
-    from pytmatrix import orientation, radar, tmatrix_aux, refractive
-
+```python
+from pytmatrix.tmatrix import Scatterer
+from pytmatrix.psd import PSDIntegrator, GammaPSD
+from pytmatrix import orientation, radar, tmatrix_aux, refractive
+```
 
 A single-orientation case:
-{{{
+```python
 >>> scatterer = Scatterer(radius=2.0, wavelength=6.5, m=complex(1.5,0.5), axis_ratio=1.0/0.6)
 >>> scatterer.get_SZ()
 (array([[  3.89338755e-02 -2.43467777e-01j,
@@ -240,10 +240,10 @@ A single-orientation case:
           8.33266362e-03],
        [  2.43215306e-25,  -1.07799010e-24,  -8.33266362e-03,
          -7.88399525e-02]]))
-}}}
+```
 
 An orientation-averaged case with a 20° standard deviation Gaussian distribution:
-{{{
+```python
 >>> scatterer = Scatterer(radius=2.0, wavelength=6.5, m=complex(1.5,0.5), axis_ratio=1.0/0.6)
 >>> scatterer.or_pdf = orientation.gaussian_pdf(std=20.0)
 >>> scatterer.orient = orientation.orient_averaged_adaptive
@@ -252,10 +252,10 @@ array([[  6.49005717e-02 -2.42488000e-01j,
          -6.13348029e-16 -4.11094415e-15j],
        [ -1.50045335e-14 -1.63765222e-15j,
          -9.54176591e-02 +2.84758322e-01j]])
-}}}
+```
 
 The same, but using fixed-point averaging instead (note the slightly different results):
-{{{
+```python
 >>> scatterer = Scatterer(radius=2.0, wavelength=6.5, m=complex(1.5,0.5), axis_ratio=1.0/0.6)
 >>> scatterer.or_pdf = orientation.gaussian_pdf(20.0)
 >>> scatterer.orient = orientation.orient_averaged_fixed
@@ -264,10 +264,10 @@ array([[  6.49006144e-02 -2.42487917e-01j,
           1.20257280e-11 -5.23021952e-11j],
        [  6.21754954e-12 +2.95662694e-11j,
          -9.54177106e-02 +2.84758152e-01j]])
-}}}
+```
 
 A simple example of using particle size distribution integration:
-{{{
+```python
 >>> scatterer = Scatterer(wavelength=6.5, m=complex(1.5,0.5), axis_ratio=1.0/0.6)
 >>> scatterer.psd_integrator = PSDIntegrator()
 >>> scatterer.psd = GammaPSD(D0=1.0, Nw=1e3, mu=4)
@@ -282,10 +282,10 @@ array([[  7.20539942e-02,  -1.54020511e-02,  -9.96222004e-25,
           1.38873117e-02],
        [  8.34136779e-26,   1.40047656e-25,  -1.38873117e-02,
          -6.89738802e-02]])
-}}}
+```
 
 A somewhat more complex example of computing radar scattering properties for a C-band radar, showing more features of the size distribution module as well as radar-specific functions:
-{{{
+```python
 # For testing variable aspect ratio
 # This is from Thurai et al., J. Atmos. Ocean Tech., 24, 2007
 def drop_ar(D_eq):
@@ -322,11 +322,11 @@ def drop_ar(D_eq):
 0.1933072695008976
 >>> radar.Ai(scatterer)
 0.01892301354749585
-}}}
+```
 
 = Code documentation=
 The public interface of the code is documented with Python docstrings. If you have [http://ipython.org/ IPython], you can type a question mark after an object to get the docstring. For example:
-{{{
+```python
 In [1]: from pytmatrix import radar
 
 In [2]: radar.Kdp?
@@ -347,7 +347,7 @@ Returns:
 NOTE: This only returns the correct value if the particle diameter and
 wavelength are given in [mm]. The tm object should be set to forward
 scattering geometry before calling this function.
-}}}
+```
 
 #Current limitations and known problems
   * The main problem with `pytmatrix` at the moment is that if an error occurs in the Fortran T-matrix code, this will cause the calculation to exit, _also exiting the Python interpreter_ at the same time. This can happen, e.g., with invalid input values or if the T-matrix code fails to converge. While this does not affect the correctness of the results, it is an inconvenience that one should be aware of.
