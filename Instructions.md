@@ -186,7 +186,7 @@ This module has some convenient definitions of constants that may make the code 
 | geom_vert_back | As above, but for backscattering of vertical incident radiation. |
 | geom_vert_forw | As above, but for forward scattering of vertical incident radiation. |
 
-##Computation of scattering parameters: the `scatter` module ==
+##Computation of scattering parameters: the `scatter` module
 
 This module contains functions that are used to compute scattering quantities of general interest in many applications. These all take any `Scatterer` object as their first argument and compute the results for the selected scatterer parameters. Some functions operate only on specific geometries, which are also described below.
 
@@ -384,7 +384,7 @@ Relevant references should be also made to the Fortran T-matrix code that forms 
   1. D. J. Wielaard, M. I. Mishchenko, A. Macke, and B. E. Carlson,       Improved T-matrix computations for large, nonabsorbing and weakly absorbing nonspherical particles and comparison with geometrical optics approximation, _Appl. Opt._, vol. 36, 4305-4313 (1997).
 
 #Original code
-The original Fortran 77 code is available at: [http://www.giss.nasa.gov/staff/mmishchenko/t_matrix.html].
+The original Fortran 77 code is available at: [http://www.giss.nasa.gov/staff/mmishchenko/t_matrix.html](http://www.giss.nasa.gov/staff/mmishchenko/t_matrix.html).
 
 #References
 The following books were used extensively as source material to build this code:
