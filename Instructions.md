@@ -63,7 +63,7 @@ Please note that these tests only verify the basic functionality of the package,
 #Usage
 
 ##Minimal example
-This calculates the amplitude scattering matrix *S* for a sphere with a volume-equivalent radius of 1.0 and horizontal-to-vertical axis ratio of 0.6 and refractive index 1.5+0.5i, at a wavelength of 10.0:
+This calculates the amplitude scattering matrix **S** for a sphere with a volume-equivalent radius of 1.0 and horizontal-to-vertical axis ratio of 0.6 and refractive index 1.5+0.5i, at a wavelength of 10.0:
 
 ```python
 >>> from pytmatrix import tmatrix
@@ -83,7 +83,9 @@ The `Scatterer` class, found in the `pytmatrix.tmatrix` module, is an object-ori
 ###Attributes
 
 The properties of the scatterer, the radiation and the computations can be set using the attributes of the `TMatrix` instance. You can also set any of them as keyword arguments to the constructor, as shown in the example above. The available properties are:
-| *Attribute* | *Description* | *Default value* |
+
+| Attribute | Description | Default value |
+| --- | --- | --- |
 | `radius` | The radius of the equivalent sphere (see _rat_). | `1.0` |
 | `rat` | If this is set to 1, `radius` is the equivalent-volume radius, otherwise `radius` is the equivalent-surface-area radius. | `1.0` |
 | `wavelength` | The wavelength of the incident radiation. | `1.0` |
@@ -114,7 +116,8 @@ The names of the parameters are defined such as to be compatible with the origin
 
 The `Scatterer` class encapsulates the computation of the amplitude (*S*) and phase (*Z*) matrices of the scatterer. There are three instance methods that can be used to access the results, and an additional convenience function for setting the geometry.
 
-| *Method* | *Arguments* | *Description* |
+| Method | Arguments | Description |
+| --- | --- | --- |
 | `get_SZ()` | None | Returns the amplitude and phase matrices for the currently defined scatterer, packed in a tuple. |
 | `get_S()` | None | As get_SZ, but only returns the amplitude matrix. |
 | `get_Z()` | None | As get_SZ, but only returns the phase matrix. |
@@ -137,7 +140,9 @@ If you define your own orientation distribution, it should be represented by a c
 To enable integration over particle size distributions (PSD), you should set the `psd_integrator` and `psd` attributes of the `Scatterer` instance. When PSDs are used, it is common to use the same particles for several different PSDs. For this reason, the `PSDIntegrator` class computes and stores a lookup table of the amplitude and phase matrices over a particle size interval; the PSD-weighted integration is then performed over this table.
 
 The `psd_integrator` attribute should be set to an instance of the `PSDIntegrator` class from the `psd` module. The following attributes can be set:
-| *Attribute* | *Description* | *Default value* |
+
+| Attribute | Description | Default value |
+| --- | --- | --- |
 | `num_points` | The number of different (equally spaced) particle diameters at which to store the amplitude and phase matrices. | 500 |
 | `D_max` | The maximum diameter for which to store the amplitude and phase matrices. | `psd.Dmax` |
 | `m_func` | The refractive index as a function of size (see below). | `None` |
@@ -155,7 +160,9 @@ To use the `PSDIntegrator` class, set the above attributes as needed, then call 
 Because computing the lookup tables can sometimes take a long time, it is possible to save the lookup tables to a file. Call the `save_scatter_table` method to do this and `load_scatter_table` to retrieve the saved tables. After a call to `load_scatter_table`, you can use the `PSDIntegrator` object just as if you had called `init_scatter_table`.
 
 The methods of `PSDIntegrator` instances are summarized below:
-| *Method* | *Arguments* | *Description* |
+
+| Method | Arguments | Description |
+| --- | --- | --- |
 | `init_scatter_table()` | None | Initialize the matrix lookup tables |
 | `save_scatter_table(fn, desription="")` | `fn`: the name and path of the file to save to<br>`description`: A description the table.  | Save the matrix lookup tables to a file. |
 | `load_scatter_table(fn)` | `fn`: the name and path of the file to load from. | Load the matrix lookup tables from a file. | 
@@ -163,7 +170,9 @@ The methods of `PSDIntegrator` instances are summarized below:
 ##The `tmatrix_aux` module
 
 This module has some convenient definitions of constants that may make the code easier to use. These are listed below:
-| *Constant* | *Description* |
+
+| Constant | Description |
+| --- | --- |
 | `VERSION` | The current version of `pytmatrix` |
 | `wl_S`, `wl_C`, `wl_X`, `wl_Ka`, `wl_Ku`, `wl_Ka`, `wl_W` | Typical wavelengths (millimeters) for various radar bands. |
 | K_w_sqr | The reference dielectric factors  _|K|_² for calculating the radar reflectivity. This is a dictionary with keys for each of the above mentioned wavelengths. |
@@ -176,7 +185,8 @@ This module has some convenient definitions of constants that may make the code 
 
 This module contains functions that are used to compute scattering quantities of general interest in many applications. These all take any `Scatterer` object as their first argument and compute the results for the selected scatterer parameters. Some functions operate only on specific geometries, which are also described below.
 
-| *Method* | *Arguments* | *Description* | *Geometry* |
+| Method | Arguments | Description | Geometry |
+| --- | --- | --- | --- |
 | `sca_intensity(scatterer, h_pol=True)` | `scatterer`: a `Scatterer` object<br>`h_pol`: `True` for horizontal polarization of incident radiation, `False` for vertical polarization | Scattering intensity (phase function) to the direction specified by the `thet` and `phi` arguments of `scatterer`. | Any |
 | `sca_xsect(scatterer, h_pol=True)` | `scatterer`: As above<br>`h_pol`: As above. | Scattering cross section | Any (`thet` and `phi` parameters ignored). |
 | `ext_xsect(scatterer, h_pol=True)` | `scatterer`: As above<br>`h_pol`: As above. | Extinction cross section | Forward scattering (must be set as this is computed using the optical theorem). |
@@ -189,7 +199,8 @@ This module contains functions that are used to compute scattering quantities of
 
 This module contains functions that are mostly interesting for use with  radars and other microwave instruments. These all take any `Scatterer`  object as their first argument, although many of them only make sense if the `Scatterer` object has PSD integration defined by enabling the `psd_integrator` attribute. Many of the functions also make sense only for a specific scattering geometry; you are responsible for setting an appropriate geometry yourself. Most of these functions expect that you give all sizes in millimeters.
 
-| *Method* | *Arguments* | *Description* | *Geometry* |
+| Method | Arguments | Description | Geometry |
+| --- | --- | --- | --- |
 | `radar_xsect(scatterer, h_pol=True)` | `scatterer`: a `Scatterer` object<br>`h_pol`: `True` for horizontal polarization, `False` for vertical polarization | Radar cross section | Any (use non-backscattering geometries for bistatic cross section) |
 | `refl(scatterer, h_pol=True)` | `scatterer`: As above<br>`h_pol`: As above | Radar reflectivity | Backscattering |
 | `ldr(scatterer, h_pol=True)` | `scatterer`: As above<br>`h_pol`: If `True`, return LDR_h. If `False`, return LDR_v. | Linear depolarization ratio | Backscattering |
@@ -205,12 +216,16 @@ Backscattering |
 This module has various functions to aid with refractive indices, especially in the context of microwave measurements. 
 
 Two methods are available for calculating effective medium approximations (EMA):
-| *Method* | *Arguments* | *Description* |
+
+| Method | Arguments | Description |
+| --- | --- | --- |
 | `mg_refractive(m, mix)` | `m`: A tuple giving the refractive indices of the components<br>`mix`: A tuple with the volume fractions of the components (if their sum is not 1, they are normalized with the sum). This should be the same size as `m`. | The Maxwell-Garnett effective medium approximation. The arguments `m` and `mix` should both have at least two items. If `len(m)==2`, the first element is taken as the matrix and the second as the inclusion. If `len(m)>2`, the media are mixed recursively so that the last element is used as the inclusion and the second to last as the matrix, then this mixture is used as the last element on the next iteration, and so on. The effective complex refractive index is then returned. |
 | `mg_bruggeman(m, mix)` | `m`: As above<br>`mix`: As above. | The Bruggeman effective medium approximation. This works as above, but only supports two components. |
 
 There are also definitions of the microwave complex refractive index of water for various wavelengths: 
-| *Constant* | *Description* |
+
+| Constant | Description |
+| --- | --- |
 | `m_w_0C` | The complex refractive indices of water in the microwave at 0 °C temperature. This is a dictionary with keys for each of the wavelengths mentioned in the `tmatrix_aux` description. |
 | `m_w_10C` | As above, but for 10 °C temperature. |
 | `m_w_20C` | As above, but for 20 °C temperature. |
