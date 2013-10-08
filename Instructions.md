@@ -148,7 +148,7 @@ The `psd_integrator` attribute should be set to an instance of the `PSDIntegrato
 
 | Attribute | Description | Default value |
 | --- | --- | --- |
-| `num_points` | The number of different (equally spaced) particle diameters at which to store the amplitude and phase matrices. | 500 |
+| `num_points` | The number of different (equally spaced) particle diameters at which to store the amplitude and phase matrices. | 1024 |
 | `D_max` | The maximum diameter for which to store the amplitude and phase matrices. | `psd.Dmax` |
 | `m_func` | The refractive index as a function of size (see below). | `None` |
 | `axis_ratio_func` | The horizontal-to-rotational axis ratio as a function of size (see below). | `None` |
@@ -411,6 +411,7 @@ M. I. Mishchenko, Calculation of the amplitude matrix for a nonspherical particl
   * Added calculation of generic scattering parameters (scattering cross section, extinction cross section, single-scattering albedo, asymmetry parameter).
   * Changed how PSD integration works (see documentation above).
   * Replaced quadrature-point code with a pure Python version.
+  * Renamed a number of things to be more descriptive
 
 0.1: First release
 
