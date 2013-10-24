@@ -2,7 +2,7 @@
 
 This is a Python package for computing the electromagnetic scattering properties of nonspherical particles using the _T_-matrix method.
 
-The package can be used particles of any size as long as the wavelength is not too long compared to the particle size. However, there is some functionality that is intended specifically for the calculation of scattering properties of hydrometeors at microwave frequencies, such as those used in weather radars.
+The package can be used particles of any size as long as the wavelength is not too short compared to the particle size. However, there is some functionality that is intended specifically for the calculation of scattering properties of hydrometeors at microwave frequencies, such as those used in weather radars.
 
 #Installation
 Make sure you have [NumPy](http://numpy.org/), [SciPy](http://scipy.org/) and a Python environment (version >=2.6) installed. You also need a Fortran 77 compiler (e.g. `gfortran`) to install the package. For example, if you are on a system with `apt`, this should get you what you need:
