@@ -90,7 +90,7 @@ The running time may vary; the most important thing is that "ok" is printed afte
 
 Please note that these tests only verify the basic functionality of the package, they do not (as of the latest version) test for convergence in edge cases.
 
-<a name="installation"/>
+<a name="usage"/>
 #Usage
 
 <a name="minimal-example"/>
