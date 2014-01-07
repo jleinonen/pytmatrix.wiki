@@ -13,7 +13,7 @@
     1. [Microwave-specific functionality: the `radar` module](#radar-module)
     1. [Refractive indices: the `refractive` module](#refractive-module)
 1. [Examples](#examples)
-1. [Code documentation](#documentation)
+1. [Code documentation](#code-documentation)
 1. [Current limitations and known problems](#issues)
 1. [Citing the code](#citing)
 1. [Original code](#original-code)
