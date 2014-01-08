@@ -1,5 +1,6 @@
 The code given below produces the following plot using PyTMatrix:
 
+[[demo_plot.png]]
 
 See also the [examples](Home#examples) on the [main wiki page](Home).
 
