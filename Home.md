@@ -271,7 +271,7 @@ There are also definitions of the microwave complex refractive index of water fo
 <a name="examples"/>
 #Examples
 
-See also the [more detailed example](PyTMatrix-Kdp-example) on computing the the specific differential phase Kdp.
+See also the [[more detailed example|PyTMatrix Kdp example]] on computing the the specific differential phase Kdp.
 
 The following examples are adopted from the `test.test_tmatrix` module. They assume that the following imports have been made:
 ```python
