@@ -413,15 +413,19 @@ scattering geometry before calling this function.
 
 <a name="citing"/>
 #Citing the code
-No paper publication to cite is currently available. If you'd like to cite this code in a publication, the following reference is suggested:
+If you use PyTMatrix in a published work, please cite the following paper:
+
+Leinonen, J., High-level interface to T-matrix scattering calculations: architecture, capabilities and limitations, _Opt. Express_, vol. 22, issue 2, 1655-1660 (2014), doi: [10.1364/OE.22.001655](http://dx.doi.org/10.1364/OE.22.001655).
+
+If you want to cite the code directly, the following reference is additionally suggested:
 
 Leinonen, J., _Python code for T-matrix scattering calculations_. Available at https://github.com/jleinonen/pytmatrix/.
 
 Relevant references should be also made to the Fortran T-matrix code that forms the core of this package. The following should be cited, as appropriate:
 
-  1. M. I. Mishchenko and L. D. Travis, T-matrix computations of light scattering by large spheroidal particles, _Opt. Commun._, vol. 109, 16-21 (1994).
-  1. M. I. Mishchenko, L. D. Travis, and A. Macke, Scattering of light by polydisperse, randomly oriented, finite circular cylinders, _Appl. Opt._, vol. 35, 4927-4940 (1996).
-  1. D. J. Wielaard, M. I. Mishchenko, A. Macke, and B. E. Carlson,       Improved T-matrix computations for large, nonabsorbing and weakly absorbing nonspherical particles and comparison with geometrical optics approximation, _Appl. Opt._, vol. 36, 4305-4313 (1997).
+  1. Mishchenko, M. I. and L. D. Travis, T-matrix computations of light scattering by large spheroidal particles, _Opt. Commun._, vol. 109, 16-21 (1994).
+  1. Mishchenko, M. I., L. D. Travis, and A. Macke, Scattering of light by polydisperse, randomly oriented, finite circular cylinders, _Appl. Opt._, vol. 35, 4927-4940 (1996).
+  1. Wielaard, D. J., M. I. Mishchenko, A. Macke, and B. E. Carlson, Improved T-matrix computations for large, nonabsorbing and weakly absorbing nonspherical particles and comparison with geometrical optics approximation, _Appl. Opt._, vol. 36, 4305-4313 (1997).
 
 <a name="original-code"/>
 #Original code
@@ -431,21 +435,21 @@ The original Fortran 77 code is available at: [http://www.giss.nasa.gov/staff/mm
 #References
 The following books were used extensively as source material to build this code:
 
-  * M. I. Mishchenko, J. W. Hovenier, and L. D. Travis (ed.), _Light Scattering by Nonspherical Particles_, Academic Press (2000).
+  * Mishchenko, M. I. , J. W. Hovenier, and L. D. Travis (ed.), _Light Scattering by Nonspherical Particles_, Academic Press (2000).
 
   * Bringi, V. N., and V. Chandrasekar, _Polarimetric Doppler weather radar: principles and applications_, Cambridge University Press (2001).
 
 A general review of the T-matrix approach can be found in:
 
-  * M. I. Mishchenko, L. D. Travis, and D. W. Mackowski, T-matrix computations of light scattering by nonspherical particles:  a review, _J. Quant. Spectrosc. Radiat. Transfer_, vol. 55, 535-575 (1996).
+  * Mishchenko, M. I., L. D. Travis, and D. W. Mackowski, T-matrix computations of light scattering by nonspherical particles:  a review, _J. Quant. Spectrosc. Radiat. Transfer_, vol. 55, 535-575 (1996).
 
 Additional useful information is contained in the paper:
 
-  * M. I. Mishchenko and L. D. Travis, Capabilities and limitations of a current FORTRAN implementation of the T-matrix method for randomly oriented, rotationally symmetric scatterers, _J. Quant. Spectrosc. Radiat. Transfer_, vol. 60, 309-324 (1998).
+  * Mishchenko, M. I. and L. D. Travis, Capabilities and limitations of a current FORTRAN implementation of the T-matrix method for randomly oriented, rotationally symmetric scatterers, _J. Quant. Spectrosc. Radiat. Transfer_, vol. 60, 309-324 (1998).
 
 The definitions and notation used can also be found in:
 
-  * M. I. Mishchenko, Calculation of the amplitude matrix for a nonspherical particle in a fixed orientation, _Appl. Opt._, vol. 39, 1026-1031 (2000).
+  * Mishchenko, M. I., Calculation of the amplitude matrix for a nonspherical particle in a fixed orientation, _Appl. Opt._, vol. 39, 1026-1031 (2000).
 
 <a name="version-history"/>
 #Version history
