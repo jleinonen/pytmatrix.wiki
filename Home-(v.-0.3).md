@@ -128,13 +128,13 @@ The properties of the scatterer, the radiation and the computations can be set u
 | Attribute | Description | Default value |
 | --- | --- | --- |
 | `radius` | The radius of the equivalent sphere (see _rat_). | `1.0` |
-| `rat` | If this is set to 1, `radius` is the equivalent-volume radius, otherwise `radius` is the equivalent-surface-area radius. | `1.0` |
+| `radius_type` | If this is set to `Scatterer.RADIUS_EQUAL_VOLUME`, `radius` is the equivalent-volume radius. If set to `Scatterer.RADIUS_EQUAL_AREA`, `radius` is the equivalent-surface-area radius. If set to `Scatterer.RADIUS_MAXIMUM`, `radius` is the maximum radius. | `Scatterer.RADIUS_EQUAL_VOLUME` |
 | `wavelength` | The wavelength of the incident radiation. | `1.0` |
 | `m` | The complex refractive index of the scatterer. | `complex(2,0)` |
 | `axis_ratio` | The horizontal-to-rotational axis ratio. | `1.000001` |
-| `np` | The type of the particles. Use `np=-1` for spheroids and `np=-2` for cylinders. Note that Chebyshev particles are not currently supported. | `-1` |
+| `shape` | The type of the particles. Use `np=Scatterer.SHAPE_SPHEROID` for spheroids (default) and `np=Scatterer.SHAPE_CYLINDER` for cylinders. Note that Chebyshev particles are not currently supported. | `Scatterer.SHAPE_SPHEROID` |
 | `ddelt` | The accuracy of the computations. | `1e-3` |
-| `ndgs` | Number of division points used to integrate over the particle surface. Increase this if the computations do not converge. | `2` |
+| `ndgs` | Number of division points used to integrate over the particle surface. Try increasing this if the computations do not converge. | `2` |
 | `alpha` | The Euler angle α (alpha) of the scatterer orientation. | `0.0` |
 | `beta` | The Euler angle β (beta) of the scatterer orientation. | `0.0` |
 | `thet0` | The zenith angle of the incident beam. | `90.0` |
@@ -232,6 +232,8 @@ This module has some convenient definitions of constants that may make the code 
 | `geom_horiz_forw` | As above, but for forward scattering of horizontal incident radiation. |
 | `geom_vert_back` | As above, but for backscattering of vertical incident radiation. |
 | `geom_vert_forw` | As above, but for forward scattering of vertical incident radiation. |
+
+The following raindrop shape relationship functions in `tmatrix_aux` may also be useful for atmospheric applications: `dsr_thurai_2007`, `dsr_pb`, `dsr_bc`. See the docstrings for each function for a more detailed description.
 
 <a name="scatter-module"/>
 ##Computation of scattering parameters: the `scatter` module
