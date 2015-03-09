@@ -189,7 +189,12 @@ The `psd_integrator` attribute should be set to an instance of the `PSDIntegrato
 
 The `m_func` and `axis_ratio_func` attributes specify the refractive index and the axis ratio as a function of size. These should be callables that take the diameter as an argument and return the corresponding variable. They must be defined in the interval (0,`D_max`]. If set to `None`, the constant values of `m` and `axis_ratio` are used, respectively.
 
-The `psd` attribute specifies the particle size distribution. Currently, two PSDs are pre-defined in the `psd` module: the normalized gamma PSD, as given by Eq. (7.62) of Bringi and Chandrasekar (2001), and a binned PSD for computing results for experimental data. The gamma PSD can be constructed as an instance of the `psd.GammaPSD` class, which takes three keyword arguments: `D0`, `Nw` and `mu`. The `psd.BinnedPSD` takes as its arguments the bin edges and bin values.
+The `psd` attribute specifies the particle size distribution. Currently, several PSDs are pre-defined in the `psd` module. These are summarized below; please refer to the docstrings of the classes for details.
+
+1. The normalized gamma PSD, as given by Eq. (7.62) of Bringi and Chandrasekar (2001), and a binned PSD for computing results for experimental data. Can be constructed as an instance of the `psd.GammaPSD` class, which takes three keyword arguments: `D0`, `Nw` and `mu`.
+1. Exponential PSD with arguments `Lambda` and `mu`.
+1. Unnormalized gamma PSD with arguments `Lambda`, `N0` and `mu`.
+1. The `psd.BinnedPSD` takes as its arguments the bin edges and the bin values.
 
 If you define your own PSD, it should be a callable object with two properties. Firstly, it should be called with a single argument that specifies the diameter, and it should return the value of the PSD for that diameter. The PSD must be defined in the interval (0, `D_max`) and should integrate to the number concentration of particles in a unit volume. Secondly, the PSD may optionally define a way to determine if two PSDs are equal. This avoids reintegrating over the PSD if it has not changed.
 
