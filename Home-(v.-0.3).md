@@ -192,8 +192,8 @@ The `m_func` and `axis_ratio_func` attributes specify the refractive index and t
 The `psd` attribute specifies the particle size distribution. Currently, several PSDs are pre-defined in the `psd` module. These are summarized below; please refer to the docstrings of the classes for details.
 
 1. The normalized gamma PSD, as given by Eq. (7.62) of Bringi and Chandrasekar (2001), and a binned PSD for computing results for experimental data. Can be constructed as an instance of the `psd.GammaPSD` class, which takes three keyword arguments: `D0`, `Nw` and `mu`.
-1. Exponential PSD with arguments `Lambda` and `mu`.
-1. Unnormalized gamma PSD with arguments `Lambda`, `N0` and `mu`.
+1. Exponential PSD `psd.ExponentialPSD` with arguments `Lambda` and `mu`.
+1. Unnormalized gamma PSD `psd.UnnormalizedGammaPSD` with arguments `Lambda`, `N0` and `mu`.
 1. The `psd.BinnedPSD` takes as its arguments the bin edges and the bin values.
 
 If you define your own PSD, it should be a callable object with two properties. Firstly, it should be called with a single argument that specifies the diameter, and it should return the value of the PSD for that diameter. The PSD must be defined in the interval (0, `D_max`) and should integrate to the number concentration of particles in a unit volume. Secondly, the PSD may optionally define a way to determine if two PSDs are equal. This avoids reintegrating over the PSD if it has not changed.
@@ -202,11 +202,13 @@ To use the `PSDIntegrator` class, set the above attributes as needed, then call 
 
 Because computing the lookup tables can sometimes take a long time, it is possible to save the lookup tables to a file. Call the `save_scatter_table` method to do this and `load_scatter_table` to retrieve the saved tables. After a call to `load_scatter_table`, you can use the `PSDIntegrator` object just as if you had called `init_scatter_table`.
 
+Starting from version 0.3, the PSD integration also supports integrating some quantities that are obtained by integrating over all scattering angles: the scattering cross section, the extinction cross section and the asymmetry parameter. This is useful, for example, for a single scattering model in radiative transfer applications. You can choose to enable the PSD integration of these quantities by setting `angular_integration` to `True` when calling `init_scatter table()`.
+
 The methods of `PSDIntegrator` instances are summarized below:
 
 | Method | Arguments | Description |
 | --- | --- | --- |
-| `init_scatter_table()` | None | Initialize the matrix lookup tables |
+| `init_scatter_table(tm, angular_integration=False, verbose=False)` | `tm`: A scatterer instance. <br> `angular_integration`: If `True`, compute the angular-integrated quantities (see above). <br> `verbose`: Print information of the progress of the computation. | Initialize the matrix lookup tables. |
 | `save_scatter_table(fn, desription="")` | `fn`: the name and path of the file to save to<br>`description`: A description the table.  | Save the matrix lookup tables to a file. |
 | `load_scatter_table(fn)` | `fn`: the name and path of the file to load from. | Load the matrix lookup tables from a file. | 
 
