@@ -58,7 +58,9 @@ git clone https://github.com/jleinonen/pytmatrix.git
 <a name="testing"/>
 #Testing
 
-This is to verify that you have a working package after installation. Open a Python shell. Run the following:
+This is to verify that you have a working package after installation. 
+
+Open a Python shell. Run the following:
 ```python
 from pytmatrix.test import test_tmatrix
 test_tmatrix.run_tests()
@@ -67,10 +69,14 @@ An output like this should be printed:
 ```
 test_adaptive_orient (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test an adaptive orientation averaging case ... ok
+test_against_mie (pytmatrix.test.test_tmatrix.TMatrixTests)
+Test scattering parameters against Mie results ... ok
 test_asymmetry (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test calculation of the asymmetry parameter ... ok
 test_fixed_orient (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test a fixed-point orientation averaging case ... ok
+test_integrated_x_sca (pytmatrix.test.test_tmatrix.TMatrixTests)
+Test Rayleigh scattering cross section integrated over sizes. ... ok
 test_optical_theorem (pytmatrix.test.test_tmatrix.TMatrixTests)
 Optical theorem: test that for a lossless particle, Csca=Cext ... ok
 test_psd (pytmatrix.test.test_tmatrix.TMatrixTests)
@@ -83,7 +89,7 @@ test_single (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test a single-orientation case ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 12.072s
+Ran 10 tests in 16.940s
 
 OK
 ```
