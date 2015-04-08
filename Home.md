@@ -1,3 +1,5 @@
+This page is a work in progress to document the upcoming version 0.3.
+
 1. [Introduction](#introduction)  
 1. [Installation](#installation) 
 1. [Testing](#testing)
@@ -56,7 +58,9 @@ git clone https://github.com/jleinonen/pytmatrix.git
 <a name="testing"/>
 #Testing
 
-This is to verify that you have a working package after installation. Open a Python shell. Run the following:
+This is to verify that you have a working package after installation. 
+
+Open a Python shell. Run the following:
 ```python
 from pytmatrix.test import test_tmatrix
 test_tmatrix.run_tests()
@@ -65,10 +69,14 @@ An output like this should be printed:
 ```
 test_adaptive_orient (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test an adaptive orientation averaging case ... ok
+test_against_mie (pytmatrix.test.test_tmatrix.TMatrixTests)
+Test scattering parameters against Mie results ... ok
 test_asymmetry (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test calculation of the asymmetry parameter ... ok
 test_fixed_orient (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test a fixed-point orientation averaging case ... ok
+test_integrated_x_sca (pytmatrix.test.test_tmatrix.TMatrixTests)
+Test Rayleigh scattering cross section integrated over sizes. ... ok
 test_optical_theorem (pytmatrix.test.test_tmatrix.TMatrixTests)
 Optical theorem: test that for a lossless particle, Csca=Cext ... ok
 test_psd (pytmatrix.test.test_tmatrix.TMatrixTests)
@@ -81,7 +89,7 @@ test_single (pytmatrix.test.test_tmatrix.TMatrixTests)
 Test a single-orientation case ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 12.072s
+Ran 10 tests in 16.940s
 
 OK
 ```
@@ -120,13 +128,13 @@ The properties of the scatterer, the radiation and the computations can be set u
 | Attribute | Description | Default value |
 | --- | --- | --- |
 | `radius` | The radius of the equivalent sphere (see _rat_). | `1.0` |
-| `rat` | If this is set to 1, `radius` is the equivalent-volume radius, otherwise `radius` is the equivalent-surface-area radius. | `1.0` |
+| `radius_type` | If this is set to `Scatterer.RADIUS_EQUAL_VOLUME`, `radius` is the equivalent-volume radius. If set to `Scatterer.RADIUS_EQUAL_AREA`, `radius` is the equivalent-surface-area radius. If set to `Scatterer.RADIUS_MAXIMUM`, `radius` is the maximum radius. | `Scatterer.RADIUS_EQUAL_VOLUME` |
 | `wavelength` | The wavelength of the incident radiation. | `1.0` |
 | `m` | The complex refractive index of the scatterer. | `complex(2,0)` |
 | `axis_ratio` | The horizontal-to-rotational axis ratio. | `1.000001` |
-| `np` | The type of the particles. Use `np=-1` for spheroids and `np=-2` for cylinders. Note that Chebyshev particles are not currently supported. | `-1` |
+| `shape` | The type of the particles. Use `np=Scatterer.SHAPE_SPHEROID` for spheroids (default) and `np=Scatterer.SHAPE_CYLINDER` for cylinders. Note that Chebyshev particles are not currently supported. | `Scatterer.SHAPE_SPHEROID` |
 | `ddelt` | The accuracy of the computations. | `1e-3` |
-| `ndgs` | Number of division points used to integrate over the particle surface. Increase this if the computations do not converge. | `2` |
+| `ndgs` | Number of division points used to integrate over the particle surface. Try increasing this if the computations do not converge. | `2` |
 | `alpha` | The Euler angle α (alpha) of the scatterer orientation. | `0.0` |
 | `beta` | The Euler angle β (beta) of the scatterer orientation. | `0.0` |
 | `thet0` | The zenith angle of the incident beam. | `90.0` |
@@ -187,7 +195,12 @@ The `psd_integrator` attribute should be set to an instance of the `PSDIntegrato
 
 The `m_func` and `axis_ratio_func` attributes specify the refractive index and the axis ratio as a function of size. These should be callables that take the diameter as an argument and return the corresponding variable. They must be defined in the interval (0,`D_max`]. If set to `None`, the constant values of `m` and `axis_ratio` are used, respectively.
 
-The `psd` attribute specifies the particle size distribution. Currently, two PSDs are pre-defined in the `psd` module: the normalized gamma PSD, as given by Eq. (7.62) of Bringi and Chandrasekar (2001), and a binned PSD for computing results for experimental data. The gamma PSD can be constructed as an instance of the `psd.GammaPSD` class, which takes three keyword arguments: `D0`, `Nw` and `mu`. The `psd.BinnedPSD` takes as its arguments the bin edges and bin values.
+The `psd` attribute specifies the particle size distribution. Currently, several PSDs are pre-defined in the `psd` module. These are summarized below; please refer to the docstrings of the classes for details.
+
+1. The normalized gamma PSD, as given by Eq. (7.62) of Bringi and Chandrasekar (2001), and a binned PSD for computing results for experimental data. Can be constructed as an instance of the `psd.GammaPSD` class, which takes three keyword arguments: `D0`, `Nw` and `mu`.
+1. Exponential PSD `psd.ExponentialPSD` with arguments `Lambda` and `mu`.
+1. Unnormalized gamma PSD `psd.UnnormalizedGammaPSD` with arguments `Lambda`, `N0` and `mu`.
+1. The `psd.BinnedPSD` takes as its arguments the bin edges and the bin values.
 
 If you define your own PSD, it should be a callable object with two properties. Firstly, it should be called with a single argument that specifies the diameter, and it should return the value of the PSD for that diameter. The PSD must be defined in the interval (0, `D_max`) and should integrate to the number concentration of particles in a unit volume. Secondly, the PSD may optionally define a way to determine if two PSDs are equal. This avoids reintegrating over the PSD if it has not changed.
 
@@ -195,11 +208,13 @@ To use the `PSDIntegrator` class, set the above attributes as needed, then call 
 
 Because computing the lookup tables can sometimes take a long time, it is possible to save the lookup tables to a file. Call the `save_scatter_table` method to do this and `load_scatter_table` to retrieve the saved tables. After a call to `load_scatter_table`, you can use the `PSDIntegrator` object just as if you had called `init_scatter_table`.
 
+Starting from version 0.3, the PSD integration also supports integrating some quantities that are obtained by integrating over all scattering angles: the scattering cross section, the extinction cross section and the asymmetry parameter. This is useful, for example, for a single scattering model in radiative transfer applications. You can choose to enable the PSD integration of these quantities by setting `angular_integration` to `True` when calling `init_scatter table()`.
+
 The methods of `PSDIntegrator` instances are summarized below:
 
 | Method | Arguments | Description |
 | --- | --- | --- |
-| `init_scatter_table()` | None | Initialize the matrix lookup tables |
+| `init_scatter_table(tm, angular_integration=False, verbose=False)` | `tm`: A scatterer instance. <br> `angular_integration`: If `True`, compute the angular-integrated quantities (see above). <br> `verbose`: Print information of the progress of the computation. | Initialize the matrix lookup tables. |
 | `save_scatter_table(fn, desription="")` | `fn`: the name and path of the file to save to<br>`description`: A description the table.  | Save the matrix lookup tables to a file. |
 | `load_scatter_table(fn)` | `fn`: the name and path of the file to load from. | Load the matrix lookup tables from a file. | 
 
@@ -217,6 +232,8 @@ This module has some convenient definitions of constants that may make the code 
 | `geom_horiz_forw` | As above, but for forward scattering of horizontal incident radiation. |
 | `geom_vert_back` | As above, but for backscattering of vertical incident radiation. |
 | `geom_vert_forw` | As above, but for forward scattering of vertical incident radiation. |
+
+The following raindrop shape relationship functions in `tmatrix_aux` may also be useful for atmospheric applications: `dsr_thurai_2007`, `dsr_pb`, `dsr_bc`. See the docstrings for each function for a more detailed description.
 
 <a name="scatter-module"/>
 ##Computation of scattering parameters: the `scatter` module
