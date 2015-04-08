@@ -471,6 +471,10 @@ The definitions and notation used can also be found in:
 <a name="version-history"/>
 #Version history
 
+0.3: 
+  * Added ability to integrate angular-integrated quantities over size distributions
+  * Numerous minor enhancements
+
 0.2: 
   * Added calculation of generic scattering parameters (scattering cross section, extinction cross section, single-scattering albedo, asymmetry parameter).
   * Changed how PSD integration works (see documentation above).
