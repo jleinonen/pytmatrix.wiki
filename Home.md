@@ -44,7 +44,7 @@ $ pip install pytmatrix
 (using `sudo` if installing globally).
 
 If you can't use `pip`, install manually: 
-  1. [Download](https://github.com/jleinonen/pytmatrix/releases) the latest release package and unzip;
+  1. [Download](https://github.com/jleinonen/pytmatrix/releases) the latest release package and unzip
   1. Go to the root directory of the package and run (with `sudo` if you need the permissions): 
 ```
 $ python setup.py install 
