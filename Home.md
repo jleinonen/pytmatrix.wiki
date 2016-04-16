@@ -1,5 +1,3 @@
-This page is a work in progress to document the upcoming version 0.3.
-
 1. [Introduction](#introduction)  
 1. [Installation](#installation) 
 1. [Testing](#testing)
