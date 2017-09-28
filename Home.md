@@ -21,14 +21,16 @@
 1. [See also](#see-also)
 
 <a name="introduction"/>
-#Introduction
+
+# Introduction
 
 This is a Python package for computing the electromagnetic scattering properties of nonspherical particles using the _T_-matrix method.
 
 The package can be used particles of any size as long as the wavelength is not too short compared to the particle size. However, there is some functionality that is intended specifically for the calculation of scattering properties of hydrometeors at microwave frequencies, such as those used in weather radars.
 
 <a name="installation"/>
-#Installation
+
+# Installation
 Make sure you have [NumPy](http://numpy.org/), [SciPy](http://scipy.org/) and a Python environment (version >=2.6) installed. You also need a Fortran 77 compiler (e.g. `gfortran`) to install the package. For example, if you are on a system with `apt`, this should get you what you need:
 
 ```
@@ -54,7 +56,8 @@ git clone https://github.com/jleinonen/pytmatrix.git
 ```
 
 <a name="testing"/>
-#Testing
+
+# Testing
 
 This is to verify that you have a working package after installation. 
 
@@ -97,10 +100,12 @@ The running time may vary; the most important thing is that "ok" is printed afte
 Please note that these tests only verify the basic functionality of the package, they do not (as of the latest version) test for convergence in edge cases.
 
 <a name="usage"/>
-#Usage
+
+# Usage
 
 <a name="minimal-example"/>
-##Minimal example
+
+## Minimal example
 This calculates the amplitude scattering matrix **S** for a sphere with a volume-equivalent radius of 1.0 and horizontal-to-vertical axis ratio of 0.6 and refractive index 1.5+0.5i, at a wavelength of 10.0:
 
 ```python
@@ -114,12 +119,14 @@ array([[  9.66435719e-02 +6.79614074e-02j,
 ```
 
 <a name="scatterer-class"/>
-##Using the `Scatterer` class
+
+## Using the `Scatterer` class
 
 The `Scatterer` class, found in the `pytmatrix.tmatrix` module, is an object-oriented interface to the Fortran 77 _T_-matrix code. To use it, create an instance of the class, set the properties of the scatterer, and then run one of the commands to retrieve the amplitude and/or phase matrices. 
 
 <a name="attributes"/>
-###Attributes
+
+### Attributes
 
 The properties of the scatterer, the radiation and the computations can be set using the attributes of the `TMatrix` instance. You can also set any of them as keyword arguments to the constructor, as shown in the example above. The available properties are:
 
@@ -152,7 +159,8 @@ The properties of the scatterer, the radiation and the computations can be set u
 The names of the parameters are defined such as to be compatible with the original _T_-Matrix code.
 
 <a name="methods"/>
-###Methods
+
+### Methods
 
 The `Scatterer` class encapsulates the computation of the amplitude (*S*) and phase (*Z*) matrices of the scatterer. There are three instance methods that can be used to access the results, and an additional convenience function for setting the geometry.
 
@@ -166,7 +174,8 @@ The `Scatterer` class encapsulates the computation of the amplitude (*S*) and ph
 One of the advantages of the _T_-matrix method is that once the _T_ matrix is computed, it is relatively inexpensive to compute the amplitude and phase matrices for any scattering geometry. The `Scatterer` class implements a lazy evaluation scheme that exploits this property. Calling any of `get_SZ`, `get_S` or `get_Z` will reuse the results of previous calculations if they are still applicable. Changing any of the following parameters will trigger a recalculation of the _T_ matrix : `radius`, `rat`, `wavelength`, `m`, `axis_ratio`, `np`, `ddelt`, `ndgs`. The recalculation is not done immediately, but instead on the next call to one of the above-mentioned methods. Changing any of the other attributes will only recalculate the amplitude and phase matrices. If no parameters are changed between calls to those methods, the amplitude and phase matrices will also be reused.
 
 <a name="orientation-module"/>
-##Orientation averaging: the `orientation` module
+
+## Orientation averaging: the `orientation` module
 
 This module contains functions that allow the use of different methods for computing the scattering properties. Most importantly, they allow the use of orientation averaging when computing the scattering properties.
 
@@ -177,7 +186,8 @@ Secondly, you should set the orientation distribution function. You can either u
 If you define your own orientation distribution, it should be represented by a callable object (e.g. a function) which takes one argument, the deviation from vertical orientation in degrees, and returns the orientation probability for that angle. Take a look at the functions in the `orientation` module for an example. The distribution function must be defined in the interval [0,180] and must integrate to 1 over that interval. These criteria are not automatically checked, so you are responsible for the correct behavior of your function.
 
 <a name="psd-module"/>
-##Particle size distribution integration: the `psd` module
+
+## Particle size distribution integration: the `psd` module
 
 To enable integration over particle size distributions (PSD), you should set the `psd_integrator` and `psd` attributes of the `Scatterer` instance. When PSDs are used, it is common to use the same particles for several different PSDs. For this reason, the `PSDIntegrator` class computes and stores a lookup table of the amplitude and phase matrices over a particle size interval; the PSD-weighted integration is then performed over this table.
 
@@ -217,7 +227,8 @@ The methods of `PSDIntegrator` instances are summarized below:
 | `load_scatter_table(fn)` | `fn`: the name and path of the file to load from. | Load the matrix lookup tables from a file. | 
 
 <a name="tmatrix-aux-module"/>
-##The `tmatrix_aux` module
+
+## The `tmatrix_aux` module
 
 This module has some convenient definitions of constants that may make the code easier to use. These are listed below:
 
@@ -234,7 +245,8 @@ This module has some convenient definitions of constants that may make the code 
 The following raindrop shape relationship functions in `tmatrix_aux` may also be useful for atmospheric applications: `dsr_thurai_2007`, `dsr_pb`, `dsr_bc`. See the docstrings for each function for a more detailed description.
 
 <a name="scatter-module"/>
-##Computation of scattering parameters: the `scatter` module
+
+## Computation of scattering parameters: the `scatter` module
 
 This module contains functions that are used to compute scattering quantities of general interest in many applications. These all take any `Scatterer` object as their first argument and compute the results for the selected scatterer parameters. Some functions operate only on specific geometries, which are also described below.
 
@@ -248,7 +260,8 @@ This module contains functions that are used to compute scattering quantities of
 | `ldr(scatterer, h_pol=True)` | `scatterer`: As above<br>`h_pol`: If `True`, return LDR_h. If `False`, return LDR_v. | Linear depolarization ratio | Backscattering |
 
 <a name="radar-module"/>
-##Microwave-specific functionality: the `radar` module
+
+## Microwave-specific functionality: the `radar` module
 
 This module contains functions that are mostly interesting for use with  radars and other microwave instruments. These all take any `Scatterer`  object as their first argument, although many of them only make sense if the `Scatterer` object has PSD integration defined by enabling the `psd_integrator` attribute. Many of the functions also make sense only for a specific scattering geometry; you are responsible for setting an appropriate geometry yourself. Most of these functions expect that you give all sizes in millimeters.
 
@@ -264,7 +277,8 @@ This module contains functions that are mostly interesting for use with  radars 
 | `Ai(scatterer, h_pol=True)` | `scatterer`: As above<br>`h_pol`: `True` for horizontal polarization, `False` for vertical polarization | Specific attenuation (dB/km) | Forward scattering |
 
 <a name="refractive-module"/>
-##Refractive indices: the `refractive` module
+
+## Refractive indices: the `refractive` module
 
 This module has various functions to aid with refractive indices, especially in the context of microwave measurements. 
 
@@ -284,7 +298,8 @@ There are also definitions of the microwave complex refractive index of water fo
 | `m_w_20C` | As above, but for 20 °C temperature. |
 
 <a name="examples"/>
-#Examples
+
+# Examples
 
 See also the [[more detailed example|PyTMatrix Kdp example]] on computing the the specific differential phase Kdp.
 
@@ -396,7 +411,9 @@ def drop_ar(D_eq):
 ```
 
 <a name="code-documentation"/>
-#Code documentation
+
+# Code documentation
+
 The public interface of the code is documented with Python docstrings. If you have [IPython](http://ipython.org/), you can type a question mark after an object to get the docstring. For example:
 ```python
 In [1]: from pytmatrix import radar
@@ -422,12 +439,16 @@ scattering geometry before calling this function.
 ```
 
 <a name="issues"/>
-#Current limitations and known problems
+
+# Current limitations and known problems
+
   * The main problem with `pytmatrix` at the moment is that if an error occurs in the Fortran T-matrix code, this will cause the calculation to exit, _also exiting the Python interpreter_ at the same time. This can happen, e.g., with invalid input values or if the T-matrix code fails to converge. While this does not affect the correctness of the results, it is an inconvenience that one should be aware of.
   * Chebyshev particles are currently not supported as particle shapes (cylinders and spheroids should work normally, but most of the testing has been done with spheroids).
 
 <a name="citing"/>
-#Citing the code
+
+# Citing the code
+
 If you use PyTMatrix in a published work, please cite the following paper:
 
 Leinonen, J., High-level interface to T-matrix scattering calculations: architecture, capabilities and limitations, _Opt. Express_, vol. 22, issue 2, 1655-1660 (2014), doi: [10.1364/OE.22.001655](http://dx.doi.org/10.1364/OE.22.001655).
@@ -443,11 +464,15 @@ Relevant references should be also made to the Fortran T-matrix code that forms 
   1. Wielaard, D. J., M. I. Mishchenko, A. Macke, and B. E. Carlson, Improved T-matrix computations for large, nonabsorbing and weakly absorbing nonspherical particles and comparison with geometrical optics approximation, _Appl. Opt._, vol. 36, 4305-4313 (1997).
 
 <a name="original-code"/>
-#Original code
+
+# Original code
+
 The original Fortran 77 code is available at: [http://www.giss.nasa.gov/staff/mmishchenko/t_matrix.html](http://www.giss.nasa.gov/staff/mmishchenko/t_matrix.html).
 
 <a name="references"/>
-#References
+
+# References
+
 The following books were used extensively as source material to build this code:
 
   * Mishchenko, M. I. , J. W. Hovenier, and L. D. Travis (ed.), _Light Scattering by Nonspherical Particles_, Academic Press (2000).
@@ -467,7 +492,8 @@ The definitions and notation used can also be found in:
   * Mishchenko, M. I., Calculation of the amplitude matrix for a nonspherical particle in a fixed orientation, _Appl. Opt._, vol. 39, 1026-1031 (2000).
 
 <a name="version-history"/>
-#Version history
+
+# Version history
 
 0.3: 
   * Added ability to integrate angular-integrated quantities over size distributions
@@ -482,5 +508,7 @@ The definitions and notation used can also be found in:
 0.1: First release
 
 <a name="see-also"/>
-#See also
+
+# See also
+
 Python code for calculating Mie scattering from single- and dual-layered spheres: [pymiecoated](http://code.google.com/p/pymiecoated/).
