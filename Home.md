@@ -235,7 +235,7 @@ This module has some convenient definitions of constants that may make the code 
 | Constant | Description |
 | --- | --- |
 | `VERSION` | The current version of `pytmatrix` |
-| `wl_S`, `wl_C`, `wl_X`, `wl_Ka`, `wl_Ku`, `wl_Ka`, `wl_W` | Typical wavelengths (millimeters) for various radar bands. |
+| `wl_S`, `wl_C`, `wl_X`, `wl_Ku`, `wl_Ka`, `wl_W` | Typical wavelengths (millimeters) for various radar bands. |
 | `K_w_sqr` | The reference dielectric factors  _&#124;K&#124;²_ for calculating the radar reflectivity. This is a dictionary with keys for each of the above mentioned wavelengths. |
 | `geom_horiz_back` | A geometry tuple in the form accepted by `TMatrix.set_geometry`. Defines the geometry for backscattering of horizontal incident radiation. |
 | `geom_horiz_forw` | As above, but for forward scattering of horizontal incident radiation. |
