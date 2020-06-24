@@ -137,7 +137,7 @@ The properties of the scatterer, the radiation and the computations can be set u
 | `wavelength` | The wavelength of the incident radiation. | `1.0` |
 | `m` | The complex refractive index of the scatterer. | `complex(2,0)` |
 | `axis_ratio` | The horizontal-to-rotational axis ratio. | `1.000001` |
-| `shape` | The type of the particles. Use `np=Scatterer.SHAPE_SPHEROID` for spheroids (default) and `np=Scatterer.SHAPE_CYLINDER` for cylinders. Note that Chebyshev particles are not currently supported. | `Scatterer.SHAPE_SPHEROID` |
+| `shape` | The type of the particles. Use `shape=Scatterer.SHAPE_SPHEROID` for spheroids (default) and `shape=Scatterer.SHAPE_CYLINDER` for cylinders. Note that Chebyshev particles are not currently supported. | `Scatterer.SHAPE_SPHEROID` |
 | `ddelt` | The accuracy of the computations. | `1e-3` |
 | `ndgs` | Number of division points used to integrate over the particle surface. Try increasing this if the computations do not converge. | `2` |
 | `alpha` | The Euler angle α (alpha) of the scatterer orientation. | `0.0` |
